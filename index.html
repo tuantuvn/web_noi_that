@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIC JC - Website bán hàng nội thất</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <!-- Bộ icon SVG dùng nội bộ để giao diện giống prototype hơn và không phụ thuộc thư viện bên ngoài. -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-wallet" viewBox="0 0 64 64">
+      <path d="M10 18h36a8 8 0 0 1 8 8v24H10z"></path><path d="M10 18l28-8 4 8"></path><path d="M42 34h14v10H42a5 5 0 0 1 0-10z"></path><path d="M48 39h.2"></path>
+    </symbol>
+    <symbol id="icon-chat" viewBox="0 0 64 64">
+      <path d="M12 18h40a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H31L18 56v-10h-6a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8z"></path><path d="M20 32h.2M32 32h.2M44 32h.2"></path>
+    </symbol>
+    <symbol id="icon-mail" viewBox="0 0 64 64">
+      <path d="M8 16h48v34H8z"></path><path d="M8 18l24 18 24-18"></path><path d="M8 50l18-16M56 50L38 34"></path>
+    </symbol>
+    <symbol id="icon-trophy" viewBox="0 0 64 64">
+      <path d="M22 10h20v10c0 11-5 18-10 18S22 31 22 20z"></path><path d="M22 16H10v5a10 10 0 0 0 12 10M42 16h12v5a10 10 0 0 1-12 10"></path><path d="M32 38v10M22 54h20M26 48h12"></path>
+    </symbol>
+    <symbol id="icon-recycle" viewBox="0 0 64 64">
+      <path d="M24 10l8 14H18"></path><path d="M31 12l7-4 8 14"></path><path d="M54 38l-8 14-8-14"></path><path d="M51 32l7 4-8 14"></path><path d="M16 50h16l-8-14"></path><path d="M12 45l-6-5 8-14"></path>
+    </symbol>
+    <symbol id="icon-user" viewBox="0 0 64 64">
+      <circle cx="32" cy="22" r="10"></circle><path d="M14 54c3-12 13-18 18-18s15 6 18 18"></path>
+    </symbol>
+    <symbol id="icon-cart" viewBox="0 0 64 64">
+      <path d="M8 10h8l6 30h26l6-22H20"></path><circle cx="26" cy="52" r="4"></circle><circle cx="48" cy="52" r="4"></circle>
+    </symbol>
+    <symbol id="icon-headset" viewBox="0 0 64 64">
+      <path d="M12 36v-6a20 20 0 0 1 40 0v6"></path><path d="M12 34h10v16H12zM42 34h10v16H42z"></path><path d="M42 52h-8"></path>
+    </symbol>
+    <symbol id="icon-truck" viewBox="0 0 64 64">
+      <path d="M6 20h32v24H6zM38 28h10l10 10v6H38z"></path><circle cx="18" cy="48" r="5"></circle><circle cx="48" cy="48" r="5"></circle><path d="M12 14h20M8 28H2M12 34H4"></path>
+    </symbol>
+    <symbol id="icon-tools" viewBox="0 0 64 64">
+      <path d="M42 10a12 12 0 0 0 12 16L32 48l-8-8z"></path><path d="M14 12l12 12M18 8l12 12M10 16l12 12"></path><path d="M44 42l10 10"></path>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 64 64">
+      <path d="M32 8l22 8v14c0 14-8 22-22 28C18 52 10 44 10 30V16z"></path><path d="M22 32l7 7 14-16"></path>
+    </symbol>
+    <symbol id="icon-clipboard" viewBox="0 0 64 64">
+      <path d="M20 12h24v8H20z"></path><path d="M16 16H8v40h48V16h-8"></path><path d="M20 32h18M20 42h14M42 42l4 4 8-10"></path>
+    </symbol>
+    <symbol id="icon-award" viewBox="0 0 64 64">
+      <circle cx="32" cy="24" r="14"></circle><path d="M25 37l-5 17 12-6 12 6-5-17"></path><path d="M26 24l4 4 8-8"></path>
+    </symbol>
+    <symbol id="icon-diamond" viewBox="0 0 64 64">
+      <path d="M16 12h32l10 14-26 30L6 26z"></path><path d="M16 12l16 44 16-44M6 26h52"></path>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 64 64">
+      <path d="M32 54S8 40 8 22a12 12 0 0 1 22-7 12 12 0 0 1 22 7c0 18-24 32-24 32z"></path>
+    </symbol>
+    <symbol id="icon-handshake" viewBox="0 0 64 64">
+      <path d="M8 34l12-12 12 12 6-6 18 18-8 8-10-10-8 8-8-8-6 6-8-8z"></path><path d="M32 34l-8 8M40 42l-8 8"></path>
+    </symbol>
+    <symbol id="icon-card" viewBox="0 0 64 64">
+      <path d="M8 18h48v32H8z"></path><path d="M8 28h48M16 40h14M40 40h8"></path>
+    </symbol>
+    <symbol id="icon-package" viewBox="0 0 64 64">
+      <path d="M12 20l20-10 20 10v26L32 56 12 46z"></path><path d="M12 20l20 10 20-10M32 30v26"></path>
+    </symbol>
+    <symbol id="icon-tag" viewBox="0 0 64 64">
+      <path d="M10 34L34 10h18v18L28 52z"></path><circle cx="44" cy="18" r="3"></circle>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 64 64">
+      <path d="M18 28h28v24H18z"></path><path d="M24 28v-8a8 8 0 0 1 16 0v8"></path><path d="M32 38v6"></path>
+    </symbol>
+    <symbol id="icon-grid" viewBox="0 0 64 64">
+      <path d="M12 12h14v14H12zM38 12h14v14H38zM12 38h14v14H12zM38 38h14v14H38z"></path>
+    </symbol>
+    <symbol id="icon-pen" viewBox="0 0 64 64">
+      <path d="M12 52l10-2 30-30-8-8-30 30z"></path><path d="M38 18l8 8"></path>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 64 64">
+      <circle cx="27" cy="27" r="16"></circle><path d="M39 39l14 14"></path>
+    </symbol>
+    <symbol id="icon-store" viewBox="0 0 64 64">
+      <path d="M10 24h44l-4-12H14z"></path><path d="M14 24v28h36V24"></path><path d="M22 52V36h20v16"></path><path d="M10 24c2 8 12 8 14 0 2 8 12 8 14 0 2 8 12 8 16 0"></path>
+    </symbol>
+  </svg>
+
+  <!-- Header dùng chung cho toàn bộ website, JS sẽ đổi trạng thái active theo trang đang mở. -->
+  <header class="site-header" id="siteHeader">
+    <a class="logo" href="#home" data-route="home" aria-label="AIC JC trang chủ">
+      <span class="logo-mark">AIC</span>
+      <span class="logo-copy">architecture<br>interior<br>construction</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#home" data-route="home">TRANG CHỦ</a>
+      <a href="#about" data-route="about">GIỚI THIỆU</a>
+      <a href="#services" data-route="services">DỊCH VỤ</a>
+      <a href="#products" data-route="products">SẢN PHẨM</a>
+      <a href="#auth" data-route="auth" data-auth-link>ĐĂNG NHẬP/ĐĂNG KÝ</a>
+    </nav>
+
+    <div class="shop-actions" aria-label="Tài khoản và giỏ hàng">
+      <button class="icon-action" type="button" data-route="account" title="Tài khoản">
+        <svg class="line-icon"><use href="#icon-user"></use></svg>
+        <small>Tài khoản</small>
+      </button>
+      <button class="icon-action cart-action" type="button" data-route="checkout" title="Giỏ hàng">
+        <svg class="line-icon"><use href="#icon-cart"></use></svg>
+        <small>Giỏ hàng</small>
+        <b id="cartCount">0</b>
+      </button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- Trang chủ bám theo ảnh đầu: hero, danh mục Sofa/Giường/Bếp, lợi ích, gói chi phí, form tư vấn. -->
+    <section class="page active" data-page="home">
+      <section class="hero hero-home">
+        <div class="shade"></div>
+        <div class="home-title">
+          <h1>BÁN HÀNG NỘI THẤT</h1>
+          <p>• Căn hộ • Nhà phố • Văn phòng • Showroom • F&amp;B •</p>
+          <button class="outline-cta" type="button" data-route="products">OUR PORTFOLIO</button>
+        </div>
+      </section>
+
+      <section class="category-showcase">
+        <article data-route="products" data-category="Sofa & ghế">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80" alt="Sofa phòng khách">
+          <span>SOFA</span>
+        </article>
+        <article data-route="products" data-category="Phòng ngủ">
+          <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=700&q=80" alt="Giường ngủ nội thất">
+          <span>Giường</span>
+        </article>
+        <article data-route="products" data-category="Bàn và kệ">
+          <img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=700&q=80" alt="Bếp sáng hiện đại">
+          <span>Bếp</span>
+        </article>
+      </section>
+
+      <section class="benefit-band">
+        <div class="benefit-list">
+          <div><span class="mini-icon"><svg><use href="#icon-wallet"></use></svg></span><b>GIÁ CẢ HỢP LÝ</b></div>
+          <div><span class="mini-icon"><svg><use href="#icon-chat"></use></svg></span><b>MIỄN PHÍ TƯ VẤN</b></div>
+          <div><span class="mini-icon"><svg><use href="#icon-mail"></use></svg></span><b>HỖ TRỢ 24/7</b></div>
+          <div><span class="mini-icon"><svg><use href="#icon-trophy"></use></svg></span><b>CHẤT LƯỢNG UY TÍN CAO</b></div>
+          <div><span class="mini-icon"><svg><use href="#icon-recycle"></use></svg></span><b>CAM KẾT CHẤT LƯỢNG</b></div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80" alt="Không gian nội thất dịu sáng">
+      </section>
+
+      <section class="cost-section">
+        <h2>ĐA DẠNG CHI PHÍ - PHÙ HỢP TỪNG NHU CẦU</h2>
+        <p>Mỗi công trình là một bài toán đầu tư khác nhau. Giải pháp thiết kế thi công nội thất tại AIC được “may đo” linh hoạt để vừa vặn ngân sách dự kiến, giúp loại bỏ hoàn toàn nỗi lo phát sinh chi phí.</p>
+        <div class="package-grid">
+          <article><strong>SILVER</strong><span>pack</span></article>
+          <article><strong>GOLD</strong><span>pack</span></article>
+          <article><strong>PLATINUM</strong><span>pack</span></article>
+        </div>
+      </section>
+
+      <section class="contact-strip">
+        <h3>Liên hệ ngay AIC JSC để được tư vấn nhanh, nhận báo giá trong 2h</h3>
+        <form id="homeContactForm">
+          <label><span class="mini-icon"><svg><use href="#icon-user"></use></svg></span><input name="name" placeholder="HỌ VÀ TÊN" required></label>
+          <label><span class="mini-icon"><svg><use href="#icon-headset"></use></svg></span><input name="phone" placeholder="SỐ ĐIỆN THOẠI" required></label>
+          <label><span class="mini-icon"><svg><use href="#icon-mail"></use></svg></span><input name="email" placeholder="EMAIL" type="email"></label>
+          <button type="submit">GỬI NGAY</button>
+        </form>
+        <div class="contact-logo"><span class="logo-mark">AIC</span><span>architecture<br>interior<br>construction</span></div>
+      </section>
+
+      <section class="cta-image">
+        <h2>HÃY ĐỒNG HÀNH CÙNG AIC ĐỂ CÓ MỘT<br>KHÔNG GIAN NỘI THẤT TRỌN VẸN</h2>
+        <button type="button" data-route="products">XEM SẢN PHẨM</button>
+      </section>
+    </section>
+
+    <!-- Trang giới thiệu: hero, nội dung chia đôi, số liệu, giá trị cốt lõi, cam kết. -->
+    <section class="page" data-page="about">
+      <section class="sub-hero hero-about">
+        <div class="shade"></div>
+        <div>
+          <h1>GIỚI THIỆU AIC JC</h1>
+          <p>Nâng Tầm không gian sống,nâng cao trải nghiệm</p>
+        </div>
+      </section>
+      <div class="breadcrumb">TRANG CHỦ / GIỚI THIỆU</div>
+
+      <section class="about-intro">
+        <div class="about-text">
+          <span>Về chúng tôi</span>
+          <h2>AIC JC - KIẾN TẠO KHÔNG GIAN SỐNG HIỆN ĐẠI</h2>
+          <p>AIC JC là thương hiệu nội thất cao cấp với sứ mệnh mang đến những sản phẩm chất lượng, tinh tế và bền vững. Chúng tôi tập trung vào thiết kế hiện đại, tối ưu công năng và phù hợp với mọi không gian sống.</p>
+          <p>Với đội ngũ thiết kế giàu kinh nghiệm và quy trình sản xuất khép kín, AIC JC cam kết đồng hành cùng khách hàng trong việc kiến tạo không gian sống hoàn hảo.</p>
+          <button class="pill-button" type="button" data-route="products">→ Xem Sản Phẩm</button>
+        </div>
+        <div class="about-collage">
+          <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=900&q=80" alt="Phòng khách hiện đại">
+          <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=700&q=80" alt="Góc trang trí">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80" alt="Không gian sofa">
+        </div>
+      </section>
+
+      <section class="stats-row">
+        <article><span><svg><use href="#icon-user"></use></svg></span><b>10+</b><p>Năm Kinh Nghiệm</p></article>
+        <article><span><svg><use href="#icon-package"></use></svg></span><b>1000+</b><p>Sản phẩm đa dạng</p></article>
+        <article><span><svg><use href="#icon-cart"></use></svg></span><b>50.000+</b><p>Khách hàng tin tưởng</p></article>
+        <article><span><svg><use href="#icon-award"></use></svg></span><b>98%</b><p>Khách hàng hài lòng</p></article>
+      </section>
+
+      <section class="value-section">
+        <h2>GIÁ TRỊ CỐT LÕI</h2>
+        <div class="value-grid">
+          <article><span><svg><use href="#icon-diamond"></use></svg></span><h3>Chất Lượng</h3><p>Sản phẩm bền đẹp, an toàn được chọn lọc kỹ lưỡng.</p></article>
+          <article><span><svg><use href="#icon-shield"></use></svg></span><h3>Uy tín</h3><p>Cam kết minh bạch về giá, bảo hành và tiến độ.</p></article>
+          <article><span><svg><use href="#icon-heart"></use></svg></span><h3>Tận tâm</h3><p>Lắng nghe nhu cầu để tư vấn đúng phong cách.</p></article>
+          <article><span><svg><use href="#icon-handshake"></use></svg></span><h3>Đồng hành</h3><p>Hỗ trợ khách hàng trước và sau khi mua.</p></article>
+        </div>
+      </section>
+
+      <section class="commitment-cover">
+        <h2>CAM KẾT CỦA CHÚNG TÔI</h2>
+        <div>
+          <article><span><svg><use href="#icon-diamond"></use></svg></span><b>SẢN PHẨM<br>CHẤT LƯỢNG</b><p>Được kiểm soát nghiêm ngặt</p></article>
+          <article><span><svg><use href="#icon-card"></use></svg></span><b>GIÁ CẢ HỢP LÝ</b><p>Cạnh tranh minh bạch</p></article>
+          <article><span><svg><use href="#icon-truck"></use></svg></span><b>GIAO HÀNG<br>NHANH CHÓNG</b><p>Đúng hẹn an toàn</p></article>
+          <article><span><svg><use href="#icon-package"></use></svg></span><b>BẢO HÀNH<br>CHU ĐÁO</b><p>Hỗ trợ tận tâm</p></article>
+        </div>
+      </section>
+    </section>
+
+    <!-- Trang dịch vụ: các khối chức năng tương ứng ảnh giao diện dịch vụ. -->
+    <section class="page" data-page="services">
+      <section class="sub-hero hero-service">
+        <div class="shade light"></div>
+        <div>
+          <h1>DỊCH VỤ</h1>
+          <p>Mang đến trải nghiệm mua sắm tiện lợi, an tâm và hài lòng nhất cho khách hàng</p>
+        </div>
+      </section>
+      <div class="breadcrumb gray">TRANG CHỦ / DỊCH VỤ</div>
+
+      <section class="service-section">
+        <h2>DỊCH VỤ CỦA CHÚNG TÔI</h2>
+        <div class="service-grid">
+          <article><span><svg><use href="#icon-headset"></use></svg></span><h3>Tư vấn sản phẩm</h3><p>Đội ngũ tư vấn viên luôn sẵn sàng hỗ trợ, giúp bạn lựa chọn sản phẩm phù hợp với nhu cầu.</p></article>
+          <article><span><svg><use href="#icon-truck"></use></svg></span><h3>Giao hàng tận nơi</h3><p>Giao hàng nhanh chóng trên toàn quốc, đóng gói cẩn thận, đảm bảo sản phẩm toàn vẹn.</p></article>
+          <article><span><svg><use href="#icon-tools"></use></svg></span><h3>Lắp đặt tại nhà</h3><p>Hỗ trợ lắp đặt tại nhà, đúng kỹ thuật, đảm bảo tính thẩm mỹ và an toàn khi sử dụng.</p></article>
+          <article><span><svg><use href="#icon-shield"></use></svg></span><h3>Bảo hành sản phẩm</h3><p>Chính sách bảo hành rõ ràng, hỗ trợ nhanh chóng, mang đến sự yên tâm cho khách hàng.</p></article>
+        </div>
+      </section>
+
+      <section class="process-section">
+        <h2>QUY TRÌNH MUA HÀNG</h2>
+        <div class="process-grid">
+          <article><span><svg><use href="#icon-cart"></use></svg></span><b>01</b><h3>Chọn sản phẩm</h3><p>Tham khảo và lựa chọn sản phẩm yêu thích.</p></article>
+          <article><span><svg><use href="#icon-clipboard"></use></svg></span><b>02</b><h3>Đặt hàng</h3><p>Đặt hàng online hoặc liên hệ để nhận tư vấn.</p></article>
+          <article><span><svg><use href="#icon-truck"></use></svg></span><b>03</b><h3>Giao & Lắp đặt</h3><p>Giao và lắp đặt.</p></article>
+          <article><span><svg><use href="#icon-shield"></use></svg></span><b>04</b><h3>Bảo hành hỗ trợ</h3><p>Bảo hàng chính hãng, hỗ trợ kỹ thuật nhanh chóng.</p></article>
+        </div>
+      </section>
+
+      <section class="service-section">
+        <h2>CAM KẾT CỦA CHÚNG TÔI</h2>
+        <div class="service-grid compact">
+          <article><span><svg><use href="#icon-award"></use></svg></span><h3>Sản phẩm chất lượng</h3><p>Cam kết cung cấp sản phẩm chính hãng, chất lượng cao.</p></article>
+          <article><span><svg><use href="#icon-truck"></use></svg></span><h3>Giao hàng đúng hẹn</h3><p>Giao hàng nhanh chóng, đúng thời gian cam kết.</p></article>
+          <article><span><svg><use href="#icon-tag"></use></svg></span><h3>Giá cả hợp lý</h3><p>Giá tốt đi kèm với nhiều ưu đãi.</p></article>
+          <article><span><svg><use href="#icon-shield"></use></svg></span><h3>Bảo hành uy tín</h3><p>Chính sách bảo hành minh bạch, hỗ trợ tận tâm.</p></article>
+        </div>
+      </section>
+
+      <section class="service-cta">
+        <h2>Bạn cần <em>tư vấn</em> sản phẩm?</h2>
+        <p>Đội ngũ tư vấn của AIC JC luôn sẵn sàng hỗ trợ bạn.</p>
+        <button type="button" id="openContactModal">Liên hệ ngay</button>
+      </section>
+    </section>
+
+    <!-- Trang sản phẩm: có lọc, sắp xếp, tìm kiếm, danh sách sản phẩm và tra cứu đơn hàng. -->
+    <section class="page" data-page="products">
+      <section class="product-topbar">
+        <div class="search-box">
+          <button type="button" id="searchButton" aria-label="Tìm kiếm"><svg><use href="#icon-search"></use></svg></button>
+          <input id="productSearch" placeholder="Tìm kiếm ngay">
+        </div>
+      </section>
+      <img class="product-banner" src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1600&q=80" alt="Bàn trà đá phong cách hiện đại">
+      <h1 class="product-heading">Sản phẩm</h1>
+
+      <section class="product-layout">
+        <aside class="filter-panel">
+          <h2>Bộ Lọc</h2>
+          <div>
+            <h3>Danh mục</h3>
+            <button data-filter="all">Tất Cả <span>8</span></button>
+            <button data-filter="Sofa & ghế">Sofa & ghế <span>2</span></button>
+            <button data-filter="Bàn và kệ">Bàn và kệ <span>2</span></button>
+            <button data-filter="Phòng ngủ">Phòng ngủ <span>2</span></button>
+            <button data-filter="Trang trí">Trang trí <span>2</span></button>
+          </div>
+          <div>
+            <h3>Phong Cách</h3>
+            <button data-tag="Hiện đại">Hiện đại</button>
+            <button data-tag="Tối giản">Tối giản</button>
+            <button data-tag="Trang trọng">Trang trọng</button>
+            <button data-tag="Cổ điển">Cổ điển</button>
+          </div>
+          <div>
+            <h3>Chất liệu</h3>
+            <button data-tag="Gỗ tự nhiên">Gỗ tự nhiên</button>
+            <button data-tag="Kim loại">Kim loại</button>
+            <button data-tag="Da thật">Da thật</button>
+          </div>
+        </aside>
+        <div class="product-main">
+          <label class="sort-row">Sắp xếp:
+            <select id="sortSelect">
+              <option value="default">Mặc định</option>
+              <option value="priceAsc">Giá tăng dần</option>
+              <option value="priceDesc">Giá giảm dần</option>
+              <option value="rating">Đánh giá cao</option>
+            </select>
+          </label>
+          <div class="product-grid-list" id="productGrid"></div>
+        </div>
+      </section>
+
+      <section class="related-carousel">
+        <button type="button" id="prevRelated">←</button>
+        <div id="relatedList"></div>
+        <button type="button" id="nextRelated">→</button>
+      </section>
+
+      <section class="order-lookup">
+        <h2>Tra cứu đơn hàng</h2>
+        <label><span><svg><use href="#icon-search"></use></svg></span><input id="orderCode" placeholder="Nhập mã đơn hàng demo: AIC123"></label>
+        <button type="button" id="lookupOrder">Tìm Kiếm</button>
+      </section>
+    </section>
+
+    <!-- Trang chi tiết sản phẩm: JS đổ dữ liệu sản phẩm được chọn vào các vùng này. -->
+    <section class="page" data-page="detail">
+      <section class="detail-layout">
+        <div class="detail-media">
+          <img id="detailImage" alt="Ảnh sản phẩm">
+          <div class="thumb-row" id="thumbRow"></div>
+          <div class="price-block" id="detailPrice"></div>
+        </div>
+        <div class="detail-info">
+          <h1 id="detailName"></h1>
+          <p id="detailSize"></p>
+          <p id="detailMaterial"></p>
+          <div class="quantity-box">
+            <button type="button" data-qty="-1">−</button>
+            <span id="detailQty">1</span>
+            <button type="button" data-qty="1">+</button>
+            <button class="buy-now" type="button" id="buyNow">Mua Ngay</button>
+          </div>
+          <button class="add-cart" type="button" id="addCart">Thêm vào giỏ</button>
+          <button class="heart" type="button" id="favoriteButton"><svg><use href="#icon-heart"></use></svg></button>
+        </div>
+      </section>
+    </section>
+
+    <!-- Nhóm màn đăng nhập/đăng ký/quên mật khẩu có demo test giao diện. -->
+    <section class="page" data-page="auth">
+      <section class="auth-screen login-mode" id="authScreen">
+        <div class="auth-card" id="loginCard">
+          <p>Chào mừng trở lại</p>
+          <span>Đăng nhập để tiếp tục mua sắm tại AIC</span>
+          <h1>Đăng nhập</h1>
+          <label>Email/Số điện thoại/Tên đăng nhập<input id="loginIdentity" value="demo@aicjc.com"></label>
+          <label>Mật khẩu<input id="loginPassword" type="password" value="123456"></label>
+          <div class="auth-options">
+            <label><input type="checkbox" checked> Nhớ mật khẩu</label>
+            <button type="button" data-route="forgot">Quên mật khẩu?</button>
+          </div>
+          <button class="dark-button" type="button" id="loginSubmit">Đăng nhập</button>
+          <em>or</em>
+          <button class="dark-button" type="button" data-route="register">Đăng ký</button>
+          <small>Tài khoản demo: demo@aicjc.com / 123456</small>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" data-page="register">
+      <section class="auth-screen register-mode">
+        <div class="auth-card register-card">
+          <h1>Đăng ký</h1>
+          <input id="registerName" placeholder="Tên đăng nhập">
+          <input id="registerEmail" placeholder="Email" type="email">
+          <input id="registerPhone" placeholder="Số điện thoại">
+          <input id="registerPassword" placeholder="Mật khẩu" type="password">
+          <input id="registerConfirm" placeholder="Xác nhận lại mật khẩu" type="password">
+          <button class="dark-button" type="button" id="registerSubmit">Đăng ký</button>
+          <em>or</em>
+          <button class="dark-button" type="button" data-route="auth">Đăng nhập</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" data-page="forgot">
+      <section class="forgot-screen">
+        <div class="forgot-title"><span class="logo-mark">AIC</span><h1>ĐẶT LẠI MẬT KHẨU</h1></div>
+        <div class="forgot-card" id="forgotCard"></div>
+      </section>
+    </section>
+
+    <!-- Tài khoản demo sau khi đăng nhập thành công. -->
+    <section class="page" data-page="account">
+      <section class="account-page">
+        <div class="account-card">
+          <img id="accountAvatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80" alt="Ảnh tài khoản">
+          <div>
+            <h1 id="accountName">Trần Văn Chiến</h1>
+            <p id="accountEmail">chien123@gmail.com</p>
+            <button type="button" id="logoutButton">Đăng xuất</button>
+          </div>
+        </div>
+        <button class="seller-button" type="button"><svg><use href="#icon-store"></use></svg> Bắt đầu bán <span>›</span></button>
+        <section class="setting-panel">
+          <h2>Cài đặt</h2>
+          <button>Hồ sơ cá nhân <span>›</span></button>
+          <button>Thông báo <span>›</span></button>
+          <button>Tài khoản ngân hàng <span>›</span></button>
+          <button>Ngôn ngữ <span>›</span></button>
+        </section>
+      </section>
+    </section>
+
+    <!-- Trang đặt hàng/thanh toán mô phỏng ảnh cuối, lấy dữ liệu từ giỏ hàng demo. -->
+    <section class="page" data-page="checkout">
+      <section class="checkout-page">
+        <h1>Đặt Hàng &amp; Thanh Toán</h1>
+        <div class="checkout-grid">
+          <form class="customer-form" id="checkoutForm">
+            <h2>Thông tin khách hàng</h2>
+            <label>Họ và Tên<input required></label>
+            <label>Số Điện Thoại<input required></label>
+            <label>Email<input type="email"></label>
+            <label>Địa Chỉ Giao Hàng<input required></label>
+            <label>Ghi Chú khách Hàng<textarea></textarea></label>
+            <hr>
+            <h2>Phương Thức Thanh Toán</h2>
+            <label class="pay-option"><input name="pay" type="radio" checked> Thanh toán khi nhận hàng</label>
+            <label class="pay-option"><input name="pay" type="radio"> Chuyển khoản ngân hàng</label>
+            <label class="pay-option"><input name="pay" type="radio"> Thẻ nội địa/quốc tế</label>
+          </form>
+          <aside class="order-panel">
+            <h2>Đơn hàng</h2>
+            <div id="checkoutItems"></div>
+            <h3>Mã giảm giá</h3>
+            <input id="couponInput" placeholder="Nhập mã giảm giá">
+            <button type="button" id="applyCoupon">Áp dụng mã AIC45</button>
+            <hr>
+            <p><span>Tạm tính :</span><b id="subtotalText">0đ</b></p>
+            <p><span>Phí vận chuyển :</span><b>Miễn Phí</b></p>
+            <p><span>Giảm giá:</span><b id="discountText">45.000đ</b></p>
+            <hr>
+            <p class="total-row"><span>Tổng Thanh Toán:</span><b id="totalText">0đ</b></p>
+            <button class="purchase-button" type="button" id="purchaseButton">Mua hàng</button>
+          </aside>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Popup liên hệ giống ảnh dịch vụ: mở bằng nút "Liên hệ ngay". -->
+  <dialog class="contact-modal" id="contactModal">
+    <button class="close-modal" type="button" id="closeContactModal">×</button>
+    <h2>LIÊN HỆ NGAY</h2>
+    <p>Để lại thông tin, chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất</p>
+    <form id="modalContactForm">
+      <div class="two-cols">
+        <label><svg><use href="#icon-user"></use></svg><input placeholder="Họ và tên" required></label>
+        <label><svg><use href="#icon-headset"></use></svg><input placeholder="Số điện thoại" required></label>
+      </div>
+      <label><svg><use href="#icon-mail"></use></svg><input placeholder="Email" type="email"></label>
+      <label><svg><use href="#icon-grid"></use></svg><input placeholder="Nội dung quan tâm"></label>
+      <label><svg><use href="#icon-pen"></use></svg><textarea placeholder="Lời nhắn"></textarea></label>
+      <button type="submit">GỬI THÔNG TIN</button>
+    </form>
+    <small><svg><use href="#icon-lock"></use></svg> Thông tin của bạn được bảo mật và chỉ sử dụng để liên hệ</small>
+  </dialog>
+
+  <footer class="footer">
+    <div>
+      <div class="footer-logo"><span class="logo-mark">AIC</span><span>architecture<br>interior<br>construction</span></div>
+      <p>AIC JSC luôn khao khát được tạo nên những không gian sống tiện nghi, hiện đại, hài hòa và phù hợp với nhu cầu sử dụng của tất cả mọi người.</p>
+    </div>
+    <div>
+      <h3>Có Thể Bạn Quan Tâm</h3>
+      <a>THIẾT KẾ MẶT TIỀN CỬA HÀNG - 4 CÔNG THỨC THU HÚT KHÁCH QUA ĐƯỜNG</a>
+      <a>SAI LẦM KHI THIẾT KẾ NỘI THẤT SHOPHOUSE</a>
+      <a>THIẾT KẾ THI CÔNG NỘI THẤT CĂN HỘ PHONG NGŨ TẠI ĐÀ NẴNG</a>
+      <a>THIẾT KẾ & THI CÔNG NỘI THẤT VĂN PHÒNG TRỌN GÓI</a>
+    </div>
+    <div>
+      <h3>Liên hệ chúng tôi</h3>
+      <p>5 Hồng Hà, Tân Bình, TP.HCM</p>
+      <p><b>Phone:</b> 090 2526 355</p>
+      <p><b>Email:</b> info@aicjsc.com</p>
+      <p><b>Web:</b> www.aicjsc.com</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
